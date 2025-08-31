@@ -1,0 +1,209 @@
+.book-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-bottom: 15vh;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.book-details h1 {
+    color: var(--clr1);
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.book-details h2 {
+    color: var(--clr2);
+    font-size: 1.3em;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.book-details h5 {
+    color: var(--clr2);
+}
+
+.book-details img {
+    max-width: 200px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Book information sections */
+.book-details > div {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    border-left: 4px solid var(--clr1);
+}
+
+/* Price styling with colors */
+.price-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 1.2em;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.price-high {
+    color: #dc3545; /* Red for high prices */
+    background-color: #f8d7da;
+}
+
+.price-low {
+    color: #28a745; /* Green for low prices */
+    background-color: #d4edda;
+}
+
+.price-normal {
+    color: #6c757d; /* Gray for normal prices */
+    background-color: #e9ecef;
+}
+
+/* On Sale badge */
+.on-sale-badge {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 4px rgba(255, 107, 107, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Reading level styling */
+.reading-level {
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.9em;
+    margin-left: 8px;
+}
+
+.serious-reading {
+    background-color: #dc3545;
+    color: white;
+}
+
+.descent-reading {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.light-reading {
+    background-color: #28a745;
+    color: white;
+}
+
+.regular-reading {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* Vintage status styling */
+.vintage-status {
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.9em;
+    margin-left: 8px;
+}
+
+.vintage {
+    background-color: #6f42c1;
+    color: white;
+}
+
+.new {
+    background-color: #20c997;
+    color: white;
+}
+
+.regular {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* Read more/less button */
+.read-more-btn {
+    background: none;
+    border: none;
+    color: var(--clr1);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: inherit;
+    padding: 0;
+    margin-left: 5px;
+}
+
+.read-more-btn:hover {
+    color: var(--clr2);
+}
+
+/* Navigation styling */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #e9ecef;
+    border-radius: 8px;
+}
+
+.book-navigation {
+    display: flex;
+    gap: 10px;
+}
+
+.book-navigation button {
+    padding: 8px 16px;
+    background-color: var(--clr1);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.book-navigation button:hover {
+    background-color: var(--clr2);
+}
+
+.book-navigation a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Description styling */
+.description {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--clr1);
+    line-height: 1.6;
+}
+
+.description p {
+    margin: 10px 0 0 0;
+}
