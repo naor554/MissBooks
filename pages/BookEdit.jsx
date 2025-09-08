@@ -1,4 +1,5 @@
 import { bookService } from "../services/bookService.js"
+import { showSuccessMsg, showErrorMsg } from "../services/event-bus.service.js"
 
 const { useState } = React
 const { useNavigate } = ReactRouterDOM
@@ -31,7 +32,7 @@ export function BookEdit() {
         }
         
         if (!book.price || book.price <= 0) {
-            alert('Please enter a valid price')
+            showErrorMsg('Please enter a valid price')
             return
         }
 
@@ -56,11 +57,12 @@ export function BookEdit() {
         // Save the book
         bookService.save(newBook)
             .then(() => {
+                showSuccessMsg('Book added successfully!')
                 navigate('/book') // Navigate back to book list
             })
             .catch(err => {
                 console.log('Error saving book:', err)
-                alert('Error saving book. Please try again.')
+                showErrorMsg('Failed to add book. Please try again.')
             })
     }
 

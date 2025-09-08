@@ -1,5 +1,7 @@
 import { bookService } from "../services/bookService.js"
 import { LongTxt } from "../cmps/LongTxt.jsx"
+import { AddReview } from "../cmps/AddReview.jsx"
+import { showSuccessMsg, showErrorMsg } from "../services/event-bus.service.js"
 
 const { useState, useEffect } = React
 const { useParams, useNavigate, Link } = ReactRouterDOM
@@ -31,6 +33,22 @@ export function BookDetails() {
 
     function onBack() {
         navigate('/book')
+    }
+
+    function onReviewAdded() {
+        loadBook() // Reload book to get updated reviews
+    }
+
+    function onRemoveReview(reviewId) {
+        bookService.removeReview(params.bookId, reviewId)
+            .then(() => {
+                showSuccessMsg('Review deleted successfully!')
+                loadBook() // Reload book to get updated reviews
+            })
+            .catch(err => {
+                console.log('Error removing review:', err)
+                showErrorMsg('Failed to delete review. Please try again.')
+            })
     }
 
     // Helper functions for reading level and vintage/new status
@@ -121,6 +139,43 @@ export function BookDetails() {
                     <img src={book.thumbnail} alt={`${book.title} cover`} />
                 </div>
             )}
+            
+            {/* Reviews Section */}
+            <div className="reviews-section">
+                <h3>Reviews ({book.reviews ? book.reviews.length : 0})</h3>
+                
+                {/* Add Review Form */}
+                <AddReview bookId={params.bookId} onReviewAdded={onReviewAdded} />
+                
+                {/* Reviews List */}
+                {book.reviews && book.reviews.length > 0 ? (
+                    <div className="reviews-list">
+                        {book.reviews.map(review => (
+                            <div key={review.id} className="review-item">
+                                <div className="review-header">
+                                    <div className="reviewer-info">
+                                        <strong>{review.fullname}</strong>
+                                        <div className="rating">
+                                            {'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}
+                                        </div>
+                                    </div>
+                                    <div className="review-date">
+                                        Read on: {new Date(review.readAt).toLocaleDateString()}
+                                    </div>
+                                </div>
+                                <button 
+                                    className="delete-review-btn"
+                                    onClick={() => onRemoveReview(review.id)}
+                                >
+                                    Delete Review
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <p className="no-reviews">No reviews yet. Be the first to review this book!</p>
+                )}
+            </div>
             
             {/* Navigation buttons */}
             <div className="navigation">

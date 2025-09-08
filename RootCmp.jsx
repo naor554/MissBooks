@@ -1,5 +1,6 @@
 import { AppHeader } from "./cmps/AppHeader.jsx"
 import { NotFound } from "./cmps/NotFound.jsx"
+import { UserMsg } from "./cmps/UserMsg.jsx"
 import { AboutUs } from "./pages/AboutUs.jsx"
 import { BookDetails } from "./pages/BookDetails.jsx"
 import { BookEdit } from "./pages/BookEdit.jsx"
@@ -15,7 +16,6 @@ export function App() {
         <Router>
             <section className="app">
                 <AppHeader />
-
                 <main className="main-layout">
                     <Routes>
                         <Route path="/" element={<Navigate to="/home" />} />
@@ -27,6 +27,7 @@ export function App() {
                         <Route path="*" element={<NotFound />} />
                     </Routes>
                 </main>
+                <UserMsg />
             </section>
         </Router>
     )

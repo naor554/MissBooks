@@ -207,3 +207,86 @@
 .description p {
     margin: 10px 0 0 0;
 }
+
+/* Reviews Section */
+.reviews-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid var(--clr1);
+}
+
+.reviews-section h3 {
+    color: var(--clr1);
+    margin: 0 0 1.5rem 0;
+    font-size: 1.5rem;
+}
+
+.reviews-list {
+    margin-top: 1.5rem;
+}
+
+.review-item {
+    background-color: white;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.reviewer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.reviewer-info strong {
+    color: var(--clr1);
+    font-size: 1.1rem;
+}
+
+.rating {
+    color: #ffc107;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.review-date {
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.delete-review-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.delete-review-btn:hover {
+    background-color: #c82333;
+}
+
+.no-reviews {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    margin: 1rem 0;
+    padding: 1rem;
+    background-color: #e9ecef;
+    border-radius: 4px;
+}

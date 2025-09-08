@@ -9,7 +9,9 @@ export const bookService = {
     get,
     remove,
     save,
-    getDefaultFilter
+    getDefaultFilter,
+    addReview,
+    removeReview
 }
 
 function query(filterBy = {}) {
@@ -47,6 +49,26 @@ function save(book) {
 
 function getDefaultFilter() {
     return { txt: '', maxPrice: null }
+}
+
+function addReview(bookId, review) {
+    return storageService.get(BOOK_KEY, bookId)
+        .then(book => {
+            if (!book.reviews) {
+                book.reviews = []
+            }
+            book.reviews.push(review)
+            return storageService.put(BOOK_KEY, book)
+        })
+}
+
+function removeReview(bookId, reviewId) {
+    return storageService.get(BOOK_KEY, bookId)
+        .then(book => {
+            if (!book.reviews) return book
+            book.reviews = book.reviews.filter(review => review.id !== reviewId)
+            return storageService.put(BOOK_KEY, book)
+        })
 }
 
 

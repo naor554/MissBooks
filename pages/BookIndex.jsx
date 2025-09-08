@@ -1,6 +1,7 @@
 import { BookFilter } from "../cmps/BookFilter.jsx"
 import { BookList } from "../cmps/BookList.jsx"
 import { bookService } from "../services/bookService.js"
+import { showSuccessMsg, showErrorMsg } from "../services/event-bus.service.js"
 
 const { useEffect, useState } = React
 const { Link } = ReactRouterDOM
@@ -27,9 +28,11 @@ export function BookIndex() {
         bookService.remove(bookId)
             .then(() => {
                 setBooks(books => books.filter(book => book.id !== bookId))
+                showSuccessMsg('Book deleted successfully!')
             })
             .catch(err => {
                 console.log('Problems removing book:', err)
+                showErrorMsg('Failed to delete book. Please try again.')
             })
     }
 
