@@ -1,6 +1,7 @@
 import { bookService } from "../services/bookService.js"
 import { LongTxt } from "../cmps/LongTxt.jsx"
 import { AddReview } from "../cmps/AddReview.jsx"
+import { ReviewsList } from "../cmps/ReviewsList.jsx"
 import { showSuccessMsg, showErrorMsg } from "../services/event-bus.service.js"
 
 const { useState, useEffect } = React
@@ -8,7 +9,6 @@ const { useParams, useNavigate, Link } = ReactRouterDOM
 
 export function BookDetails() {
     const [book, setBook] = useState(null)
-    const [isLoading, setIsLoading] = useState(false)
     const params = useParams()
     const navigate = useNavigate()
 
@@ -17,19 +17,16 @@ export function BookDetails() {
     }, [params.bookId])
 
     function loadBook() {
-        setIsLoading(true)
         bookService.get(params.bookId)
             .then(book => {
                 setBook(book)
-                setIsLoading(false)
             })
             .catch(err => {
                 console.log('err:', err)
-                setIsLoading(false)
             })
     }
 
-    if (!book || isLoading) return <div className="loading">Loading book details...</div>
+    if (!book) return <div className="loading">Loading book details...</div>
 
     function onBack() {
         navigate('/book')
@@ -39,16 +36,8 @@ export function BookDetails() {
         loadBook() // Reload book to get updated reviews
     }
 
-    function onRemoveReview(reviewId) {
-        bookService.removeReview(params.bookId, reviewId)
-            .then(() => {
-                showSuccessMsg('Review deleted successfully!')
-                loadBook() // Reload book to get updated reviews
-            })
-            .catch(err => {
-                console.log('Error removing review:', err)
-                showErrorMsg('Failed to delete review. Please try again.')
-            })
+    function onReviewRemoved() {
+        loadBook() // Reload book to get updated reviews
     }
 
     // Helper functions for reading level and vintage/new status
@@ -140,41 +129,19 @@ export function BookDetails() {
                 </div>
             )}
             
-            {/* Reviews Section */}
-            <div className="reviews-section">
-                <h3>Reviews ({book.reviews ? book.reviews.length : 0})</h3>
-                
-                {/* Add Review Form */}
+            {/* Add Review Section */}
+            <div className="add-review-section">
                 <AddReview bookId={params.bookId} onReviewAdded={onReviewAdded} />
-                
-                {/* Reviews List */}
-                {book.reviews && book.reviews.length > 0 ? (
-                    <div className="reviews-list">
-                        {book.reviews.map(review => (
-                            <div key={review.id} className="review-item">
-                                <div className="review-header">
-                                    <div className="reviewer-info">
-                                        <strong>{review.fullname}</strong>
-                                        <div className="rating">
-                                            {'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}
-                                        </div>
-                                    </div>
-                                    <div className="review-date">
-                                        Read on: {new Date(review.readAt).toLocaleDateString()}
-                                    </div>
-                                </div>
-                                <button 
-                                    className="delete-review-btn"
-                                    onClick={() => onRemoveReview(review.id)}
-                                >
-                                    Delete Review
-                                </button>
-                            </div>
-                        ))}
-                    </div>
-                ) : (
-                    <p className="no-reviews">No reviews yet. Be the first to review this book!</p>
-                )}
+            </div>
+            
+            {/* Reviews List Section */}
+            <div className="reviews-list-section">
+                <h3>Reviews ({book.reviews ? book.reviews.length : 0})</h3>
+                <ReviewsList 
+                    reviews={book.reviews} 
+                    bookId={params.bookId} 
+                    onReviewRemoved={onReviewRemoved} 
+                />
             </div>
             
             {/* Navigation buttons */}

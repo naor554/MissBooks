@@ -14,6 +14,7 @@
 @import "pages/book-index.css";
 @import "pages/book-details.css";
 @import "pages/book-edit.css";
+@import "pages/book-add.css";
 
 
 /* Components */
@@ -22,5 +23,6 @@
 @import "cmps/book-list.css";
 @import "cmps/book-preview.css";
 @import "cmps/add-review.css";
+@import "cmps/reviews-list.css";
 @import "cmps/not-found.css";
 

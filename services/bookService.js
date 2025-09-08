@@ -2,7 +2,11 @@ import { utilService } from './util.service.js'
 import { storageService } from './async-storage.service.js'
 
 const BOOK_KEY = 'bookDB'
-_createBooks()
+try {
+    _createBooks()
+} catch (error) {
+    console.error('Error creating books:', error)
+}
 
 export const bookService = {
     query,
@@ -11,7 +15,8 @@ export const bookService = {
     save,
     getDefaultFilter,
     addReview,
-    removeReview
+    removeReview,
+    addGoogleBook
 }
 
 function query(filterBy = {}) {
@@ -69,6 +74,46 @@ function removeReview(bookId, reviewId) {
             book.reviews = book.reviews.filter(review => review.id !== reviewId)
             return storageService.put(BOOK_KEY, book)
         })
+}
+
+function addGoogleBook(googleBook) {
+    try {
+        // Check if book already exists by title
+        return storageService.query(BOOK_KEY)
+            .then(books => {
+                const existingBook = books.find(book => 
+                    book.title.toLowerCase() === googleBook.title.toLowerCase()
+                )
+                
+                if (existingBook) {
+                    return Promise.reject('Book already exists in database')
+                }
+                
+                // Convert Google book format to our database format
+                const newBook = {
+                    id: utilService.makeId(),
+                    title: googleBook.title,
+                    subtitle: googleBook.subtitle || 'A wonderful book',
+                    authors: googleBook.authors || ['Anonymous Author'],
+                    publishedDate: googleBook.publishedDate || new Date().getFullYear(),
+                    description: googleBook.description || 'This is a great book that you will enjoy reading.',
+                    pageCount: googleBook.pageCount || 250,
+                    categories: googleBook.categories || ['Fiction'],
+                    thumbnail: googleBook.thumbnail || 'http://coding-academy.org/books-photos/1.jpg',
+                    language: googleBook.language || 'en',
+                listPrice: {
+                    amount: (googleBook.listPrice && googleBook.listPrice.amount) || 100,
+                    currencyCode: (googleBook.listPrice && googleBook.listPrice.currencyCode) || 'EUR',
+                    isOnSale: Math.random() > 0.7
+                }
+                }
+                
+                return storageService.post(BOOK_KEY, newBook)
+            })
+    } catch (error) {
+        console.error('Error in addGoogleBook:', error)
+        return Promise.reject(error)
+    }
 }
 
 

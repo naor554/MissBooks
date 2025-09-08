@@ -37,7 +37,6 @@ export function showErrorMsg(txt) {
 window.showSuccessMsg = showSuccessMsg
 window.showErrorMsg = showErrorMsg
 
-
 //* Service Testing:
 //* Example for using the service
 // const unsubscribe = eventBusService.on('some-event', (data) => {

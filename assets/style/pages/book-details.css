@@ -208,8 +208,8 @@
     margin: 10px 0 0 0;
 }
 
-/* Reviews Section */
-.reviews-section {
+/* Add Review Section */
+.add-review-section {
     margin: 2rem 0;
     padding: 1.5rem;
     background-color: #f8f9fa;
@@ -217,7 +217,16 @@
     border-left: 4px solid var(--clr1);
 }
 
-.reviews-section h3 {
+/* Reviews List Section */
+.reviews-list-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid var(--clr1);
+}
+
+.reviews-list-section h3 {
     color: var(--clr1);
     margin: 0 0 1.5rem 0;
     font-size: 1.5rem;

@@ -15,11 +15,6 @@ export function BookList({ books, onRemoveBook }) {
                     </section>
                 </li>
             )}
-            <li className="add-book-item">
-                <Link to="/book/edit" className="add-book-link">
-                    <span className="plus-sign">+</span>
-                </Link>
-            </li>
         </ul>
     )
 
